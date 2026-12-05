@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .ink { stroke: #1E3A5F; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .ink-thin { stroke: #1E3A5F; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .title { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #1E3A5F; font-weight: 700; }
+      .body { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #1E3A5F; font-weight: 500; }
+      .prose { font-family: 'Sarabun', 'Noto Sans Thai', 'Prompt', sans-serif; fill: #1E3A5F; font-weight: 400; }
+      .muted { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #5B7696; font-weight: 400; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="900" fill="#F0F8FF"/>
+
+  <!-- TOP STUDIO BAR -->
+  <rect x="0" y="0" width="1440" height="66" fill="#FFFFFF"/>
+  <line x1="0" y1="66" x2="1440" y2="66" stroke="#1E3A5F" stroke-width="2.5"/>
+
+  <!-- Back & Chapter Title -->
+  <g transform="translate(20, 14)">
+    <rect x="0" y="0" width="38" height="38" rx="10" fill="#E0F2FE" class="ink-thin"/>
+    <text x="12" y="25" class="title" font-size="16">←</text>
+    <text x="52" y="17" class="muted" font-size="11">ใต้ฟ้าสีครามกับนายคู่กัด</text>
+    <text x="52" y="36" class="title" font-size="16">ตอนที่ 18: กุญแจห้องเก็บของดาดฟ้า</text>
+  </g>
+
+  <!-- Tiptap Formatting Toolbar (Center) -->
+  <g transform="translate(420, 14)">
+    <rect x="0" y="0" width="320" height="38" rx="12" fill="#F0F8FF" class="ink-thin"/>
+    <text x="18" y="25" class="title" font-size="14">B</text>
+    <text x="48" y="25" class="title" font-size="14" font-style="italic">I</text>
+    <text x="76" y="25" class="title" font-size="14" text-decoration="underline">U</text>
+    <line x1="104" y1="8" x2="104" y2="30" stroke="#BAE6FD" stroke-width="2"/>
+    <text x="120" y="24" class="body" font-size="12">จัดซ้าย</text>
+    <text x="172" y="24" class="body" font-size="12">กึ่งกลาง</text>
+    <line x1="226" y1="8" x2="226" y2="30" stroke="#BAE6FD" stroke-width="2"/>
+    <text x="238" y="24" class="body" font-size="12">─── คั่นฉาก</text>
+  </g>
+
+  <!-- Right Action Buttons -->
+  <g transform="translate(768, 13)">
+    <!-- Spell & Repetition Scan -->
+    <rect x="2" y="2" width="168" height="40" rx="12" fill="#FDE047"/>
+    <rect x="0" y="0" width="168" height="40" rx="12" fill="#FEF08A" class="ink"/>
+    <text x="16" y="25" class="title" font-size="12">🔍 สแกนคำผิด &amp; คำซ้ำ</text>
+
+    <!-- Copy for ReadAWrite / Dek-D -->
+    <g transform="translate(182, 0)">
+      <rect x="3" y="3" width="230" height="40" rx="12" fill="#0284C7"/>
+      <rect x="0" y="0" width="230" height="40" rx="12" fill="#38BDF8" class="ink"/>
+      <text x="18" y="25" class="title" font-size="12" fill="#FFFFFF">📋 Copy ลง ReadAWrite / Dek-D</text>
+    </g>
+
+    <!-- Export -->
+    <g transform="translate(426, 0)">
+      <rect x="2" y="2" width="108" height="40" rx="12" fill="#BAE6FD"/>
+      <rect x="0" y="0" width="108" height="40" rx="12" fill="#FFFFFF" class="ink"/>
+      <text x="18" y="25" class="title" font-size="12">Export ▾</text>
+    </g>
+
+    <!-- Dark Mode Toggle -->
+    <g transform="translate(548, 0)">
+      <rect x="0" y="0" width="40" height="40" rx="12" fill="#1E3A5F"/>
+      <circle cx="20" cy="20" r="8" fill="#FDE68A"/>
+    </g>
+  </g>
+
+  <!-- LEFT MINI CHAPTER LIST -->
+  <rect x="0" y="66" width="210" height="786" fill="#FFFFFF"/>
+  <line x1="210" y1="66" x2="210" y2="852" stroke="#1E3A5F" stroke-width="2"/>
+  <g transform="translate(16, 86)">
+    <text x="4" y="16" class="muted" font-size="11" font-weight="700">สารบัญตอน (25 ตอน)</text>
+    <rect x="0" y="32" width="178" height="40" rx="10" fill="#FFFFFF" class="ink-thin"/>
+    <text x="12" y="57" class="body" font-size="12">ต.16 ฝนตกในคืนดูดาว</text>
+
+    <rect x="0" y="82" width="178" height="40" rx="10" fill="#FFFFFF" class="ink-thin"/>
+    <text x="12" y="107" class="body" font-size="12">ต.17 คำโกหกของคนใจดี</text>
+
+    <!-- Active Chapter -->
+    <rect x="2" y="134" width="178" height="44" rx="10" fill="#7DD3FC"/>
+    <rect x="0" y="132" width="178" height="44" rx="10" fill="#38BDF8" class="ink"/>
+    <text x="12" y="159" class="title" font-size="12" fill="#FFFFFF">ต.18 กุญแจห้องเก็บของ</text>
+
+    <rect x="0" y="188" width="178" height="40" rx="10" fill="#F8FBFF" class="ink-thin"/>
+    <text x="12" y="213" class="muted" font-size="12">ต.19 ติดอยู่ด้วยกันจนเช้า</text>
+
+    <rect x="0" y="238" width="178" height="40" rx="10" fill="#F8FBFF" class="ink-thin"/>
+    <text x="12" y="263" class="muted" font-size="12">ต.20 ความลับของพี่มิว</text>
+
+    <rect x="0" y="300" width="178" height="36" rx="10" fill="#E0F2FE" class="ink-thin"/>
+    <text x="42" y="323" class="title" font-size="12">+ เพิ่มตอนใหม่</text>
+  </g>
+
+  <!-- CENTER WRITING PAPER (TIPTAP EDITOR) -->
+  <g transform="translate(248, 92)">
+    <rect x="5" y="5" width="760" height="738" rx="22" fill="#BAE6FD"/>
+    <rect x="0" y="0" width="760" height="738" rx="22" fill="#FFFFFF" class="ink"/>
+
+    <!-- Chapter Header inside Paper -->
+    <text x="54" y="64" class="title" font-size="24">ตอนที่ 18: กุญแจห้องเก็บของดาดฟ้า</text>
+    <line x1="54" y1="84" x2="706" y2="84" stroke="#E0F2FE" stroke-width="2"/>
+
+    <!-- Thai Novel Prose Sample -->
+    <text x="54" y="128" class="prose" font-size="17">แสงแดดสีส้มยามเย็นสาดลอดช่องกระจกบานแคบของห้องเก็บของบนชั้นดาดฟ้า</text>
+    <text x="54" y="160" class="prose" font-size="17">ฝุ่นผงสีทองลอยคว้างอยู่ในอากาศราวกับเศษดาวที่ร่วงหล่นลงมา ฟ้าครามยืนหอบ</text>
+    <text x="54" y="192" class="prose" font-size="17">หายใจอยู่ตรงกรอบประตู สายตาคมจับจ้องไปยังแผ่นหลังของคนที่นั่งกอดเข่าอยู่</text>
+
+    <!-- Highlighted Word for Synonym Popover -->
+    <rect x="278" y="205" width="54" height="28" rx="6" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="54" y="224" class="prose" font-size="17">ข้างกล่องกระดาษใบเก่า เขารู้สึก โกรธ ขึ้นมาวูบหนึ่งที่อีกฝ่ายหนีมาไม่บอกกล่าว</text>
+
+    <!-- FLOATING SYNONYM POPOVER ("หาคำแทน") -->
+    <g transform="translate(220, 240)">
+      <rect x="4" y="4" width="320" height="126" rx="16" fill="#7DD3FC"/>
+      <rect x="0" y="0" width="320" height="126" rx="16" fill="#FFFFFF" class="ink"/>
+      <text x="16" y="26" class="title" font-size="12" fill="#0284C7">✨ หาคำแทนคำว่า "โกรธ" (คลิกเปลี่ยนใน 1 คลิก)</text>
+      <rect x="16" y="40" width="84" height="30" rx="10" fill="#E0F2FE" class="ink-thin"/>
+      <text x="32" y="60" class="title" font-size="13">ขุ่นเคือง</text>
+      <rect x="110" y="40" width="86" height="30" rx="10" fill="#E0F2FE" class="ink-thin"/>
+      <text x="128" y="60" class="title" font-size="13">ฉุนเฉียว</text>
+      <rect x="206" y="40" width="96" height="30" rx="10" fill="#E0F2FE" class="ink-thin"/>
+      <text x="224" y="60" class="title" font-size="13">เดือดดาล</text>
+      <rect x="16" y="80" width="134" height="30" rx="10" fill="#F0F8FF" class="ink-thin"/>
+      <text x="28" y="100" class="body" font-size="12">คิ้วขมวดมุ่น (บรรยาย)</text>
+      <rect x="160" y="80" width="142" height="30" rx="10" fill="#FEFCE8" class="ink-thin"/>
+      <text x="172" y="100" class="body" font-size="12">+ เก็บเข้าคลังคำโปรด</text>
+    </g>
+
+    <!-- More Prose Below Popover -->
+    <text x="54" y="410" class="prose" font-size="17">"นายแอบเอากุญแจห้องนี้ไปตั้งแต่เมื่อไหร่ ภูผา" ฟ้าครามเอ่ยเสียงแผ่วลงเมื่อ</text>
+
+    <!-- Typo Highlight ("สังเกตุ") -->
+    <text x="54" y="442" class="prose" font-size="17">เขาสังเกตุเห็นขอบตาแดงก่ำของคนตรงหน้า กล่องของขวัญผูกโบว์สีฟ้าที่เขานึกว่า</text>
+    <path d="M 88 448 Q 96 453 104 448 T 120 448 T 136 448 T 148 448" fill="none" stroke="#FB7185" stroke-width="2.5"/>
+    <rect x="86" y="456" width="194" height="28" rx="8" fill="#FFE4E6" class="ink-thin"/>
+    <text x="96" y="475" class="title" font-size="11" fill="#BE123C">คำผิด: "สังเกตุ" → แก้เป็น "สังเกต"</text>
+
+    <text x="54" y="514" class="prose" font-size="17">หายไปเมื่อสามปีก่อน บัดนี้วางสงบนิ่งอยู่บนตักของอีกฝ่าย ราวกับเวลากำลังหมุน</text>
+    <text x="54" y="546" class="prose" font-size="17">ย้อนกลับไปยังค่ำคืนที่ท้องฟ้าจำลองอีกครั้ง...</text>
+
+    <!-- Scene Divider -->
+    <text x="320" y="594" class="muted" font-size="16">✦  ✦  ✦</text>
+
+    <text x="54" y="640" class="prose" font-size="17">"ขอโทษนะฟ้า... ฉันแค่ไม่รู้จะเริ่มต้นบอกนายยังไงดี"</text>
+  </g>
+
+  <!-- RIGHT SMART SIDEBAR (PLOT ALERT + WORD BANK) -->
+  <rect x="1044" y="66" width="396" height="786" fill="#FFFFFF"/>
+  <line x1="1044" y1="66" x2="1044" y2="852" stroke="#1E3A5F" stroke-width="2.5"/>
+
+  <!-- Smart Sidebar Tabs -->
+  <g transform="translate(1062, 84)">
+    <rect x="0" y="0" width="360" height="40" rx="12" fill="#E0F2FE" class="ink-thin"/>
+    <text x="14" y="25" class="body" font-size="12">แผนตอน</text>
+    <text x="86" y="25" class="body" font-size="12">ตัวละคร</text>
+    <text x="156" y="25" class="body" font-size="12">ปม (1)</text>
+    <!-- Active Tab: Word Bank -->
+    <rect x="218" y="4" width="138" height="32" rx="9" fill="#38BDF8" class="ink-thin"/>
+    <text x="234" y="25" class="title" font-size="12" fill="#FFFFFF">✨ คลังคำนักเขียน</text>
+  </g>
+
+  <!-- Sticky Plot Alert Banner inside Sidebar -->
+  <g transform="translate(1062, 140)">
+    <rect x="3" y="3" width="360" height="76" rx="14" fill="#FDE047"/>
+    <rect x="0" y="0" width="360" height="76" rx="14" fill="#FEFCE8" class="ink"/>
+    <text x="16" y="26" class="title" font-size="13" fill="#92400E">🔔 เตือนปมของตอนที่ 18</text>
+    <text x="16" y="48" class="body" font-size="12">อย่าลืมเฉลย: กุญแจห้องเก็บของ (เปิดไว้ตอน 4)</text>
+    <text x="16" y="66" class="muted" font-size="11">คลิกเพื่อติ๊กว่า "เฉลยแล้ว" เมื่อเขียนถึงฉากนี้</text>
+  </g>
+
+  <!-- Word Toolkit Search & Category Pills -->
+  <g transform="translate(1062, 236)">
+    <rect x="0" y="0" width="360" height="40" rx="12" fill="#F0F8FF" class="ink-thin"/>
+    <text x="16" y="25" class="muted" font-size="13">🔍 ค้นหาคำแทน เช่น พูด, มอง, ยิ้ม, แสงแดด...</text>
+
+    <!-- Category Pills -->
+    <rect x="0" y="52" width="84" height="28" rx="14" fill="#38BDF8" class="ink-thin"/>
+    <text x="14" y="70" class="title" font-size="11" fill="#FFFFFF">อารมณ์/กิริยา</text>
+    <rect x="92" y="52" width="90" height="28" rx="14" fill="#F0F8FF" class="ink-thin"/>
+    <text x="104" y="70" class="body" font-size="11">บรรยากาศ</text>
+    <rect x="190" y="52" width="88" height="28" rx="14" fill="#FEF08A" class="ink-thin"/>
+    <text x="200" y="70" class="title" font-size="11">จีนโบราณ 👑</text>
+    <rect x="286" y="52" width="74" height="28" rx="14" fill="#FFF1F2" class="ink-thin"/>
+    <text x="298" y="70" class="body" font-size="11">คำโปรด</text>
+  </g>
+
+  <!-- Word Cards inside Sidebar -->
+  <g transform="translate(1062, 336)">
+    <!-- Group 1: มอง -->
+    <rect x="0" y="0" width="360" height="122" rx="16" fill="#F8FBFF" class="ink-thin"/>
+    <text x="16" y="26" class="title" font-size="14">คำแทน "มอง" (คลิกเพื่อแทรก)</text>
+    <rect x="16" y="40" width="74" height="28" rx="9" fill="#FFFFFF" class="ink-thin"/>
+    <text x="28" y="59" class="body" font-size="12">จับจ้อง</text>
+    <rect x="98" y="40" width="78" height="28" rx="9" fill="#FFFFFF" class="ink-thin"/>
+    <text x="110" y="59" class="body" font-size="12">ชำเลือง</text>
+    <rect x="184" y="40" width="78" height="28" rx="9" fill="#FFFFFF" class="ink-thin"/>
+    <text x="196" y="59" class="body" font-size="12">ทอดสายตา</text>
+    <rect x="270" y="40" width="74" height="28" rx="9" fill="#FFFFFF" class="ink-thin"/>
+    <text x="284" y="59" class="body" font-size="12">เพ่งพิศ</text>
+    <rect x="16" y="78" width="94" height="28" rx="9" fill="#FFFFFF" class="ink-thin"/>
+    <text x="28" y="97" class="body" font-size="12">กวาดสายตา</text>
+    <rect x="118" y="78" width="84" height="28" rx="9" fill="#FFFFFF" class="ink-thin"/>
+    <text x="130" y="97" class="body" font-size="12">สบประสาน</text>
+
+    <!-- Group 2: ยิ้ม -->
+    <g transform="translate(0, 138)">
+      <rect x="0" y="0" width="360" height="122" rx="16" fill="#F8FBFF" class="ink-thin"/>
+      <text x="16" y="26" class="title" font-size="14">คำแทน "ยิ้ม" (แยกตามโทนอารมณ์)</text>
+      <rect x="16" y="40" width="96" height="28" rx="9" fill="#E0F2FE" class="ink-thin"/>
+      <text x="28" y="59" class="body" font-size="12">คลี่ยิ้มบาง</text>
+      <rect x="120" y="40" width="96" height="28" rx="9" fill="#E0F2FE" class="ink-thin"/>
+      <text x="132" y="59" class="body" font-size="12">ยกยิ้มมุมปาก</text>
+      <rect x="224" y="40" width="118" height="28" rx="9" fill="#FFF1F2" class="ink-thin"/>
+      <text x="236" y="59" class="body" font-size="12">ฝืนยิ้มขมขื่น</text>
+      <rect x="16" y="78" width="106" height="28" rx="9" fill="#D1FAE5" class="ink-thin"/>
+      <text x="28" y="97" class="body" font-size="12">ยิ้มละไมอ่อนโยน</text>
+      <rect x="130" y="78" width="92" height="28" rx="9" fill="#FEFCE8" class="ink-thin"/>
+      <text x="142" y="97" class="body" font-size="12">แสร้งยิ้ม</text>
+    </g>
+
+    <!-- Repetition Radar Summary (Pro) -->
+    <g transform="translate(0, 276)">
+      <rect x="0" y="0" width="360" height="114" rx="16" fill="#FFF1F2" class="ink-thin"/>
+      <text x="16" y="26" class="title" font-size="13" fill="#BE123C">📊 ผลสแกนคำซ้ำ &amp; คำผิดในตอนนี้</text>
+      <text x="16" y="52" class="body" font-size="12">• คำที่มักเขียนผิด: พบ 1 จุด ("สังเกตุ")</text>
+      <text x="16" y="74" class="body" font-size="12">• คำซ้ำถี่ (Pro): "จ้องมอง" (4 ครั้ง), "พูดว่า" (6 ครั้ง)</text>
+      <text x="16" y="98" class="title" font-size="12" fill="#0284C7">คลิกเพื่อข้ามไปแก้จุดถัดไป →</text>
+    </g>
+
+    <!-- Personal Word Vault Quick Add -->
+    <g transform="translate(0, 408)">
+      <rect x="0" y="0" width="360" height="86" rx="16" fill="#E0F2FE" class="ink-thin"/>
+      <text x="16" y="26" class="title" font-size="13">⭐ คลังคำโปรดส่วนตัว (14 / 50 คำ)</text>
+      <text x="16" y="48" class="body" font-size="12">"อาบไล้" • "สลัวราง" • "แผ่วเบา" • "พร่างพราว"</text>
+      <text x="16" y="70" class="muted" font-size="11">+ บันทึกคำสวยๆ ที่ชอบไว้กดใช้ได้ทุกเรื่อง</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM STATUS BAR -->
+  <rect x="0" y="852" width="1440" height="48" fill="#FFFFFF"/>
+  <line x1="0" y1="852" x2="1440" y2="852" stroke="#1E3A5F" stroke-width="2.5"/>
+  <circle cx="28" cy="876" r="6" fill="#34D399" class="ink-thin"/>
+  <text x="44" y="881" class="body" font-size="13">บันทึกบน Cloud อัตโนมัติแล้ว (เมื่อสักครู่)</text>
+  <text x="460" y="881" class="title" font-size="13">นับคำไทยแม่นยำ: 2,450 คำ • 9,820 ตัวอักษร</text>
+  <text x="860" y="881" class="muted" font-size="12">ประวัติเวอร์ชัน: ล่าสุด 21:42 น.</text>
+  <rect x="1246" y="862" width="170" height="28" rx="14" fill="#E0F2FE" class="ink-thin"/>
+  <text x="1264" y="880" class="title" font-size="12">โหมดโฟกัส (ซ่อนแถบ)</text>
+</svg>

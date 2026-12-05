@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .ink { stroke: #1E3A5F; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .ink-thin { stroke: #1E3A5F; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .title { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #1E3A5F; font-weight: 700; }
+      .body { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #1E3A5F; font-weight: 500; }
+      .muted { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #5B7696; font-weight: 400; }
+    </style>
+    <pattern id="bgDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#CBE7FE"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1440" height="900" fill="#F0F8FF"/>
+  <rect width="1440" height="900" fill="url(#bgDots)"/>
+
+  <!-- SECTION LABELS -->
+  <text x="86" y="42" class="title" font-size="18">มุมมองมือถือ: จดด่วนใน 3 วินาที (Mobile Quick Capture)</text>
+  <text x="560" y="42" class="title" font-size="18">หน้าอัปเกรด Pro Writer &amp; ปรับแต่งสีธีมเองได้</text>
+
+  <!-- ========================================================= -->
+  <!-- LEFT SIDE: MOBILE FRAME (390x800) -->
+  <!-- ========================================================= -->
+  <g transform="translate(86, 62)">
+    <!-- Phone Outer Shadow & Frame -->
+    <rect x="8" y="8" width="390" height="800" rx="44" fill="#BAE6FD"/>
+    <rect x="0" y="0" width="390" height="800" rx="44" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="3.5"/>
+    <!-- Notch -->
+    <rect x="135" y="12" width="120" height="22" rx="11" fill="#1E3A5F"/>
+
+    <!-- Mobile App Header -->
+    <g transform="translate(22, 52)">
+      <text x="0" y="20" class="title" font-size="18">ชั้นวางนิยายของฉัน</text>
+      <rect x="274" y="0" width="72" height="28" rx="14" fill="#FEF08A" class="ink-thin"/>
+      <text x="292" y="19" class="title" font-size="11">FREE</text>
+    </g>
+
+    <!-- Novel Card 1 on Mobile -->
+    <g transform="translate(22, 96)">
+      <rect x="3" y="3" width="346" height="96" rx="16" fill="#BAE6FD"/>
+      <rect x="0" y="0" width="346" height="96" rx="16" fill="#F0F8FF" class="ink"/>
+      <rect x="14" y="14" width="52" height="68" rx="10" fill="#38BDF8" class="ink-thin"/>
+      <circle cx="40" cy="38" r="11" fill="#FEF08A" class="ink-thin"/>
+      <text x="80" y="34" class="title" font-size="15">ใต้ฟ้าสีครามกับนายคู่กัด</text>
+      <text x="80" y="56" class="muted" font-size="12">18 / 25 ตอน • 41,250 คำ</text>
+      <rect x="80" y="66" width="150" height="12" rx="6" fill="#FFFFFF" class="ink-thin"/>
+      <rect x="80" y="66" width="108" height="12" rx="6" fill="#38BDF8" class="ink-thin"/>
+    </g>
+
+    <!-- Novel Card 2 on Mobile -->
+    <g transform="translate(22, 208)">
+      <rect x="3" y="3" width="346" height="84" rx="16" fill="#BAE6FD"/>
+      <rect x="0" y="0" width="346" height="84" rx="16" fill="#FFFFFF" class="ink"/>
+      <rect x="14" y="14" width="46" height="56" rx="10" fill="#FECDD3" class="ink-thin"/>
+      <text x="74" y="36" class="title" font-size="14">บันทึกจันทราแห่งแคว้นหลิน</text>
+      <text x="74" y="58" class="muted" font-size="12">ร่างพล็อต • 12 ตัวละคร</text>
+    </g>
+
+    <!-- Dimmed Backdrop Hint + Bottom Sheet: QUICK CAPTURE -->
+    <rect x="4" y="316" width="382" height="480" rx="34" fill="#FFFFFF" stroke="#1E3A5F" stroke-width="2.5"/>
+    <rect x="165" y="330" width="60" height="6" rx="3" fill="#CBD5E1"/>
+
+    <g transform="translate(24, 354)">
+      <text x="0" y="20" class="title" font-size="18">⚡ จดด่วน (Quick Capture)</text>
+      <text x="0" y="40" class="muted" font-size="12">โยนไอเดียเข้า Inbox ก่อน ค่อยจัดเข้าตอนบนคอม</text>
+
+      <!-- Select Novel Pill -->
+      <rect x="0" y="56" width="342" height="40" rx="12" fill="#E0F2FE" class="ink-thin"/>
+      <text x="14" y="81" class="title" font-size="13">📘 ใต้ฟ้าสีครามกับนายคู่กัด</text>
+      <text x="316" y="81" class="title" font-size="13">▾</text>
+
+      <!-- Tag Type -->
+      <rect x="0" y="108" width="96" height="30" rx="15" fill="#38BDF8" class="ink-thin"/>
+      <text x="16" y="128" class="title" font-size="12" fill="#FFFFFF">💬 บทพูด</text>
+      <rect x="106" y="108" width="98" height="30" rx="15" fill="#F0F8FF" class="ink-thin"/>
+      <text x="122" y="128" class="body" font-size="12">💡 ไอเดียฉาก</text>
+      <rect x="214" y="108" width="108" height="30" rx="15" fill="#FEFCE8" class="ink-thin"/>
+      <text x="228" y="128" class="body" font-size="12">⭐ คำสวยๆ</text>
+
+      <!-- Textarea -->
+      <rect x="0" y="152" width="342" height="142" rx="16" fill="#F8FBFF" class="ink"/>
+      <text x="16" y="182" class="body" font-size="14">"ถ้านายยังเอาแต่หนีแบบนี้</text>
+      <text x="16" y="206" class="body" font-size="14">แล้วเมื่อไหร่ฉันจะได้ขอโทษนายจริงๆ สักที"</text>
+      <text x="16" y="242" class="muted" font-size="12">— เก็บไว้ใช้ตอนที่ 19 ฉากติดในห้องเก็บของ</text>
+
+      <!-- Save Button -->
+      <g transform="translate(0, 314)">
+        <rect x="3" y="3" width="342" height="48" rx="16" fill="#0284C7"/>
+        <rect x="0" y="0" width="342" height="48" rx="16" fill="#38BDF8" class="ink"/>
+        <text x="92" y="30" class="title" font-size="15" fill="#FFFFFF">บันทึก &amp; ซิงก์ขึ้น Cloud</text>
+      </g>
+
+      <text x="72" y="392" class="muted" font-size="11">✓ ซิงก์อัตโนมัติเข้าหน้าคอมทันที</text>
+    </g>
+  </g>
+
+  <!-- ========================================================= -->
+  <!-- RIGHT SIDE: PRO PRICING MODAL + THEME CUSTOMIZER -->
+  <!-- ========================================================= -->
+  <g transform="translate(560, 62)">
+    <!-- Outer Card -->
+    <rect x="6" y="6" width="820" height="584" rx="26" fill="#BAE6FD"/>
+    <rect x="0" y="0" width="820" height="584" rx="26" fill="#FFFFFF" class="ink"/>
+
+    <!-- Header -->
+    <text x="32" y="46" class="title" font-size="24">อัปเกรดเป็น Pro Writer</text>
+    <text x="32" y="70" class="muted" font-size="13">เปิดไหดองไม่จำกัดเรื่อง • คลังศัพท์เฉพาะแนว • Export .docx/ePub และการ์ดไร้ลายน้ำ</text>
+
+    <!-- Billing Toggle (Monthly vs Yearly) -->
+    <g transform="translate(556, 26)">
+      <rect x="0" y="0" width="232" height="40" rx="20" fill="#E0F2FE" class="ink-thin"/>
+      <text x="20" y="25" class="body" font-size="12">รายเดือน</text>
+      <rect x="86" y="4" width="142" height="32" rx="16" fill="#38BDF8" class="ink-thin"/>
+      <text x="98" y="24" class="title" font-size="12" fill="#FFFFFF">รายปี (ประหยัด 26%)</text>
+    </g>
+
+    <!-- Free Plan Card -->
+    <g transform="translate(32, 98)">
+      <rect x="0" y="0" width="250" height="394" rx="20" fill="#F8FBFF" class="ink"/>
+      <text x="22" y="36" class="title" font-size="18">Free</text>
+      <text x="22" y="56" class="muted" font-size="12">เขียนจบเรื่องได้จริง ไม่ขังต้นฉบับ</text>
+      <text x="22" y="98" class="title" font-size="30">0 ฿</text>
+      <text x="80" y="98" class="muted" font-size="13">/ ตลอดชีพ</text>
+      <line x1="22" y1="118" x2="228" y2="118" stroke="#E0F2FE" stroke-width="2"/>
+
+      <text x="22" y="148" class="body" font-size="12">✓ สร้างนิยายได้ 2 เรื่อง</text>
+      <text x="22" y="176" class="body" font-size="12">✓ วางแผนครบ 7 หมวด + เขียนจริง</text>
+      <text x="22" y="204" class="body" font-size="12">✓ คลังคำพื้นฐาน + เช็กคำผิด</text>
+      <text x="22" y="232" class="body" font-size="12">✓ คลังคำโปรด 50 คำ</text>
+      <text x="22" y="260" class="body" font-size="12">✓ Copy ลง ReadAWrite/Dek-D</text>
+      <text x="22" y="288" class="body" font-size="12">✓ Export .md / .json ฟรี</text>
+      <text x="22" y="316" class="muted" font-size="12">• พื้นที่รูปภาพ 50 MB</text>
+
+      <rect x="22" y="338" width="206" height="38" rx="12" fill="#E0F2FE" class="ink-thin"/>
+      <text x="72" y="362" class="title" font-size="13">แพ็กเกจปัจจุบัน</text>
+    </g>
+
+    <!-- Pro Plan Card (Highlighted) -->
+    <g transform="translate(304, 98)">
+      <rect x="5" y="5" width="484" height="394" rx="20" fill="#7DD3FC"/>
+      <rect x="0" y="0" width="484" height="394" rx="20" fill="#F0F8FF" stroke="#0284C7" stroke-width="3.2"/>
+      <!-- Popular Badge -->
+      <rect x="320" y="-14" width="144" height="28" rx="14" fill="#FEF08A" class="ink"/>
+      <text x="338" y="5" class="title" font-size="12">⭐ แนะนำสุดคุ้ม</text>
+
+      <text x="26" y="38" class="title" font-size="20">Pro Writer</text>
+      <text x="26" y="58" class="muted" font-size="12">ครบเครื่องสำหรับนักเขียนออนไลน์และสายทำ E-book</text>
+
+      <text x="26" y="102" class="title" font-size="34" fill="#0284C7">790 ฿</text>
+      <text x="132" y="100" class="body" font-size="14">/ ปี (เฉลี่ย 66 บ./เดือน)</text>
+      <text x="308" y="100" class="muted" font-size="12">หรือ 89 บ./เดือน</text>
+
+      <line x1="26" y1="120" x2="458" y2="120" stroke="#BAE6FD" stroke-width="2"/>
+
+      <!-- 2-Column Pro Feature List -->
+      <text x="26" y="150" class="title" font-size="13">✓ สร้างนิยายได้ไม่จำกัดเรื่อง</text>
+      <text x="26" y="178" class="body" font-size="12">✓ คลังศัพท์เฉพาะแนว (จีนโบราณ/แฟนตาซี)</text>
+      <text x="26" y="206" class="body" font-size="12">✓ ตัวสแกนคำซ้ำทั้งตอนพร้อมไฮไลต์</text>
+      <text x="26" y="234" class="body" font-size="12">✓ คลังคำโปรดส่วนตัว ไม่จำกัด</text>
+      <text x="26" y="262" class="body" font-size="12">✓ Export .docx &amp; .epub พร้อมขาย MEB</text>
+      <text x="26" y="290" class="body" font-size="12">✓ Export การ์ด/ผังความสัมพันธ์ไร้ลายน้ำ</text>
+
+      <text x="276" y="150" class="body" font-size="12">✓ พื้นที่รูปภาพ 3 GB</text>
+      <text x="276" y="178" class="body" font-size="12">✓ ประวัติเวอร์ชันย้อนหลัง 30 วัน</text>
+      <text x="276" y="206" class="body" font-size="12">✓ ปรับสีธีมเองได้ + ฟอนต์พรีเมียม</text>
+
+      <!-- Early Bird Mini Callout -->
+      <rect x="276" y="226" width="182" height="74" rx="14" fill="#FEFCE8" class="ink-thin"/>
+      <text x="288" y="248" class="title" font-size="12" fill="#92400E">🎉 Early Bird Lifetime</text>
+      <text x="288" y="268" class="title" font-size="15">1,290 ฿ จ่ายครั้งเดียว</text>
+      <text x="288" y="286" class="muted" font-size="10">จำกัด 100 สิทธิ์แรกเท่านั้น</text>
+
+      <!-- CTA Payment Button -->
+      <g transform="translate(26, 326)">
+        <rect x="3" y="3" width="432" height="46" rx="14" fill="#0284C7"/>
+        <rect x="0" y="0" width="432" height="46" rx="14" fill="#38BDF8" class="ink"/>
+        <text x="92" y="29" class="title" font-size="15" fill="#FFFFFF">อัปเกรด Pro เลย (รองรับ PromptPay QR / บัตร)</text>
+      </g>
+    </g>
+
+    <!-- Payment Trust Footer -->
+    <text x="32" y="544" class="muted" font-size="12">🔒 รองรับ PromptPay QR (ไม่ต้องใช้บัตรเครดิต) และบัตรเดบิต/เครดิต • ยกเลิกเมื่อไหร่ก็ได้ ต้นฉบับไม่หาย</text>
+  </g>
+
+  <!-- BOTTOM RIGHT: THEME & STICKER PACK CUSTOMIZER PREVIEW -->
+  <g transform="translate(560, 672)">
+    <rect x="5" y="5" width="820" height="190" rx="24" fill="#BAE6FD"/>
+    <rect x="0" y="0" width="820" height="190" rx="24" fill="#FFFFFF" class="ink"/>
+
+    <text x="28" y="36" class="title" font-size="17">🎨 ปรับสีธีมเองได้ (CSS Variables) &amp; ชุดกรอบการ์ดลายเส้นการ์ตูน (ซื้อขาด 49–69 บ.)</text>
+    <text x="28" y="58" class="muted" font-size="12">เปลี่ยนโทนสีพื้นที่ทำงานให้ตรงกับแนวนิยายที่กำลังแต่งได้ทันที</text>
+
+    <!-- Theme Swatch Cards -->
+    <g transform="translate(28, 76)">
+      <!-- Sky Blue (Active) -->
+      <rect x="0" y="0" width="140" height="88" rx="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+      <circle cx="32" cy="34" r="14" fill="#38BDF8" class="ink-thin"/>
+      <text x="54" y="39" class="title" font-size="13">ฟ้าอ่อน</text>
+      <text x="16" y="70" class="title" font-size="11" fill="#0284C7">✓ กำลังใช้งาน</text>
+
+      <!-- Peach Romance -->
+      <g transform="translate(156, 0)">
+        <rect x="0" y="0" width="140" height="88" rx="16" fill="#FFF1F2" class="ink-thin"/>
+        <circle cx="32" cy="34" r="14" fill="#FB7185" class="ink-thin"/>
+        <text x="54" y="39" class="title" font-size="13">ชมพูพีช</text>
+        <text x="16" y="70" class="muted" font-size="11">ชุดโรแมนซ์ • 49 ฿</text>
+      </g>
+
+      <!-- Mint Forest -->
+      <g transform="translate(312, 0)">
+        <rect x="0" y="0" width="140" height="88" rx="16" fill="#ECFDF5" class="ink-thin"/>
+        <circle cx="32" cy="34" r="14" fill="#34D399" class="ink-thin"/>
+        <text x="54" y="39" class="title" font-size="13">เขียวมิ้นต์</text>
+        <text x="16" y="70" class="muted" font-size="11">ชุดแฟนตาซี • 49 ฿</text>
+      </g>
+
+      <!-- Lavender Night -->
+      <g transform="translate(468, 0)">
+        <rect x="0" y="0" width="140" height="88" rx="16" fill="#F5F3FF" class="ink-thin"/>
+        <circle cx="32" cy="34" r="14" fill="#A78BFA" class="ink-thin"/>
+        <text x="54" y="39" class="title" font-size="13">ลาเวนเดอร์</text>
+        <text x="16" y="70" class="muted" font-size="11">ชุดจีนโบราณ • 69 ฿</text>
+      </g>
+
+      <!-- Dark Cozy -->
+      <g transform="translate(624, 0)">
+        <rect x="0" y="0" width="140" height="88" rx="16" fill="#1E293B" class="ink"/>
+        <circle cx="32" cy="34" r="14" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="54" y="39" class="title" font-size="13" fill="#FFFFFF">โหมดมืด</text>
+        <text x="16" y="70" class="muted" font-size="11" fill="#CBD5E1">ฟรี • ถนอมสายตา</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      .ink { stroke: #1E3A5F; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .ink-thin { stroke: #1E3A5F; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+      .title { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #1E3A5F; font-weight: 700; }
+      .body { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #1E3A5F; font-weight: 500; }
+      .muted { font-family: 'Prompt', 'Noto Sans Thai', 'Segoe UI', sans-serif; fill: #5B7696; font-weight: 400; }
+    </style>
+    <pattern id="corkDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#CBE7FE"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1440" height="900" fill="#F0F8FF"/>
+  <rect x="76" y="74" width="1364" height="826" fill="url(#corkDots)"/>
+
+  <!-- MINI LEFT ICON SIDEBAR -->
+  <rect x="0" y="0" width="76" height="900" fill="#FFFFFF"/>
+  <line x1="76" y1="0" x2="76" y2="900" stroke="#1E3A5F" stroke-width="2.5"/>
+  <g transform="translate(16, 18)">
+    <rect x="2" y="2" width="42" height="42" rx="12" fill="#BAE6FD"/>
+    <rect x="0" y="0" width="42" height="42" rx="12" fill="#38BDF8" class="ink"/>
+    <path d="M13 29 L28 12 C32 14 31 22 22 27 L16 28 Z" fill="#FFFFFF" class="ink-thin"/>
+  </g>
+  <g transform="translate(18, 96)">
+    <rect x="0" y="0" width="40" height="40" rx="12" fill="#F0F8FF" class="ink-thin"/>
+    <text x="13" y="25" class="title" font-size="14">D</text>
+    <rect x="0" y="56" width="40" height="40" rx="12" fill="#F0F8FF" class="ink-thin"/>
+    <text x="13" y="81" class="title" font-size="14">C</text>
+    <rect x="0" y="112" width="40" height="40" rx="12" fill="#F0F8FF" class="ink-thin"/>
+    <text x="13" y="137" class="title" font-size="14">W</text>
+    <rect x="0" y="168" width="40" height="40" rx="12" fill="#F0F8FF" class="ink-thin"/>
+    <text x="13" y="193" class="title" font-size="14">P</text>
+    <!-- Active: Chapter Board -->
+    <rect x="2" y="226" width="40" height="40" rx="12" fill="#7DD3FC"/>
+    <rect x="0" y="224" width="40" height="40" rx="12" fill="#38BDF8" class="ink"/>
+    <text x="13" y="249" class="title" font-size="14" fill="#FFFFFF">B</text>
+    <rect x="0" y="280" width="40" height="40" rx="12" fill="#E0F2FE" class="ink-thin"/>
+    <text x="13" y="305" class="title" font-size="14">✎</text>
+  </g>
+
+  <!-- TOP HEADER -->
+  <rect x="76" y="0" width="1364" height="74" fill="#FFFFFF"/>
+  <line x1="76" y1="74" x2="1440" y2="74" stroke="#1E3A5F" stroke-width="2.5"/>
+  <text x="104" y="34" class="title" font-size="20">6. บอร์ดวางแผนรายตอน &amp; ตัวติดตามปมปริศนา</text>
+  <text x="104" y="55" class="muted" font-size="12">ลากการ์ดสลับลำดับตอน ผูกปมที่หยอด/เฉลย และกำหนดจุดทิ้งปมท้ายตอน (Cliffhanger)</text>
+
+  <g transform="translate(1030, 17)">
+    <rect x="3" y="3" width="170" height="40" rx="12" fill="#BAE6FD"/>
+    <rect x="0" y="0" width="170" height="40" rx="12" fill="#FFFFFF" class="ink"/>
+    <text x="18" y="25" class="title" font-size="13">+ เพิ่มปมปริศนาใหม่</text>
+  </g>
+  <g transform="translate(1220, 17)">
+    <rect x="3" y="3" width="190" height="40" rx="12" fill="#0284C7"/>
+    <rect x="0" y="0" width="190" height="40" rx="12" fill="#38BDF8" class="ink"/>
+    <text x="26" y="25" class="title" font-size="13" fill="#FFFFFF">+ เพิ่มการ์ดตอนใหม่</text>
+  </g>
+
+  <!-- TOP SECTION: CHAPTER CORKBOARD -->
+  <g transform="translate(104, 98)">
+    <text x="0" y="20" class="title" font-size="16">องก์ที่ 2: จุดพลิกผันและความลับ (ตอนที่ 16 – 19)</text>
+    <rect x="360" y="2" width="110" height="24" rx="12" fill="#E0F2FE" class="ink-thin"/>
+    <text x="374" y="18" class="body" font-size="11">ทั้งหมด 25 ตอน</text>
+
+    <!-- Chapter 16 Card (Published) -->
+    <g transform="translate(0, 40)">
+      <rect x="4" y="4" width="310" height="390" rx="18" fill="#BAE6FD"/>
+      <rect x="0" y="0" width="310" height="390" rx="18" fill="#FFFFFF" class="ink"/>
+      <!-- Header Strip -->
+      <rect x="0" y="0" width="310" height="52" rx="18" fill="#D1FAE5" class="ink"/>
+      <rect x="0" y="34" width="310" height="18" fill="#D1FAE5"/>
+      <line x1="0" y1="52" x2="310" y2="52" stroke="#1E3A5F" stroke-width="2"/>
+      <text x="16" y="32" class="title" font-size="15">ตอนที่ 16</text>
+      <rect x="206" y="13" width="90" height="26" rx="13" fill="#34D399" class="ink-thin"/>
+      <text x="220" y="30" class="title" font-size="11" fill="#FFFFFF">เผยแพร่แล้ว</text>
+
+      <text x="16" y="80" class="title" font-size="16">ฝนตกในคืนดูดาว</text>
+      <text x="16" y="106" class="body" font-size="12">• ฟ้าครามติดฝนบนดาดฟ้ากับภูผา</text>
+      <text x="16" y="128" class="body" font-size="12">• ภูผาเผลอทำสมุดสเก็ตช์หล่นเปิด</text>
+      <text x="16" y="150" class="body" font-size="12">• ฟ้าครามเห็นรูปวาดตัวเองเมื่อ 3 ปีก่อน</text>
+
+      <!-- Characters in Chapter -->
+      <text x="16" y="184" class="muted" font-size="11">ตัวละครในตอน:</text>
+      <circle cx="30" cy="208" r="14" fill="#E0F2FE" class="ink-thin"/>
+      <text x="24" y="212" class="title" font-size="10">ฟ</text>
+      <circle cx="64" cy="208" r="14" fill="#FFE4E6" class="ink-thin"/>
+      <text x="59" y="212" class="title" font-size="10">ภ</text>
+
+      <!-- Plot Thread Badge -->
+      <rect x="16" y="236" width="278" height="34" rx="10" fill="#FEFCE8" class="ink-thin"/>
+      <text x="28" y="257" class="title" font-size="11" fill="#92400E">🔎 ขยายปม: ภาพวาดในสมุดสเก็ตช์</text>
+
+      <!-- Cliffhanger Box -->
+      <rect x="16" y="282" width="278" height="58" rx="12" fill="#FFF1F2" class="ink-thin"/>
+      <text x="28" y="302" class="title" font-size="11" fill="#BE123C">⚡ จุดทิ้งปมท้ายตอน (Cliffhanger)</text>
+      <text x="28" y="324" class="body" font-size="12">ฟ้าครามถาม: "นายรู้จักฉันมาก่อนใช่ไหม?"</text>
+
+      <text x="16" y="370" class="muted" font-size="11">2,180 คำ</text>
+      <text x="220" y="370" class="title" font-size="12" fill="#0284C7">เปิดอ่าน →</text>
+    </g>
+
+    <!-- Chapter 17 Card (Done) -->
+    <g transform="translate(332, 40)">
+      <rect x="4" y="4" width="310" height="390" rx="18" fill="#BAE6FD"/>
+      <rect x="0" y="0" width="310" height="390" rx="18" fill="#FFFFFF" class="ink"/>
+      <rect x="0" y="0" width="310" height="52" rx="18" fill="#E0F2FE" class="ink"/>
+      <rect x="0" y="34" width="310" height="18" fill="#E0F2FE"/>
+      <line x1="0" y1="52" x2="310" y2="52" stroke="#1E3A5F" stroke-width="2"/>
+      <text x="16" y="32" class="title" font-size="15">ตอนที่ 17</text>
+      <rect x="212" y="13" width="84" height="26" rx="13" fill="#38BDF8" class="ink-thin"/>
+      <text x="226" y="30" class="title" font-size="11" fill="#FFFFFF">เขียนเสร็จ</text>
+
+      <text x="16" y="80" class="title" font-size="16">คำโกหกของคนใจดี</text>
+      <text x="16" y="106" class="body" font-size="12">• ภูผาเปลี่ยนเรื่อง ไม่ยอมตอบตรงๆ</text>
+      <text x="16" y="128" class="body" font-size="12">• พี่มิวปรากฏตัวที่หน้าตึกชมรม</text>
+      <text x="16" y="150" class="body" font-size="12">• พลอยสังเกตเห็นท่าทีแปลกๆ ของพี่มิว</text>
+
+      <text x="16" y="184" class="muted" font-size="11">ตัวละครในตอน:</text>
+      <circle cx="30" cy="208" r="14" fill="#E0F2FE" class="ink-thin"/>
+      <text x="24" y="212" class="title" font-size="10">ฟ</text>
+      <circle cx="64" cy="208" r="14" fill="#FFE4E6" class="ink-thin"/>
+      <text x="59" y="212" class="title" font-size="10">ภ</text>
+      <circle cx="98" cy="208" r="14" fill="#FEF3C7" class="ink-thin"/>
+      <text x="92" y="212" class="title" font-size="10">ม</text>
+      <circle cx="132" cy="208" r="14" fill="#D1FAE5" class="ink-thin"/>
+      <text x="126" y="212" class="title" font-size="10">พ</text>
+
+      <rect x="16" y="236" width="278" height="34" rx="10" fill="#FEFCE8" class="ink-thin"/>
+      <text x="28" y="257" class="title" font-size="11" fill="#92400E">🔎 เปิดปม: จดหมายที่พี่มิวยื่นให้</text>
+
+      <rect x="16" y="282" width="278" height="58" rx="12" fill="#FFF1F2" class="ink-thin"/>
+      <text x="28" y="302" class="title" font-size="11" fill="#BE123C">⚡ จุดทิ้งปมท้ายตอน (Cliffhanger)</text>
+      <text x="28" y="324" class="body" font-size="12">กุญแจห้องเก็บของหายไปจากโต๊ะประธาน!</text>
+
+      <text x="16" y="370" class="muted" font-size="11">2,310 คำ</text>
+      <text x="220" y="370" class="title" font-size="12" fill="#0284C7">แก้ไขตอน →</text>
+    </g>
+
+    <!-- Chapter 18 Card (Active Writing — Highlighted) -->
+    <g transform="translate(664, 40)">
+      <rect x="6" y="6" width="310" height="390" rx="18" fill="#7DD3FC"/>
+      <rect x="0" y="0" width="310" height="390" rx="18" fill="#FFFFFF" stroke="#0284C7" stroke-width="3.2"/>
+      <rect x="0" y="0" width="310" height="52" rx="18" fill="#FEF08A" class="ink"/>
+      <rect x="0" y="34" width="310" height="18" fill="#FEF08A"/>
+      <line x1="0" y1="52" x2="310" y2="52" stroke="#1E3A5F" stroke-width="2"/>
+      <text x="16" y="32" class="title" font-size="15">ตอนที่ 18</text>
+      <rect x="206" y="13" width="90" height="26" rx="13" fill="#F59E0B" class="ink-thin"/>
+      <text x="220" y="30" class="title" font-size="11" fill="#FFFFFF">กำลังเขียน</text>
+
+      <text x="16" y="80" class="title" font-size="16">กุญแจห้องเก็บของดาดฟ้า</text>
+      <text x="16" y="106" class="body" font-size="12">• ฟ้าครามตามหาภูผาจนเจอที่ห้องเก็บของ</text>
+      <text x="16" y="128" class="body" font-size="12">• เฉลยความจริงเรื่องกล่องของขวัญวัยเด็ก</text>
+      <text x="16" y="150" class="body" font-size="12">• ทั้งคู่เคลียร์ใจกันท่ามกลางแสงเย็น</text>
+
+      <text x="16" y="184" class="muted" font-size="11">ตัวละครในตอน:</text>
+      <circle cx="30" cy="208" r="14" fill="#E0F2FE" class="ink-thin"/>
+      <text x="24" y="212" class="title" font-size="10">ฟ</text>
+      <circle cx="64" cy="208" r="14" fill="#FFE4E6" class="ink-thin"/>
+      <text x="59" y="212" class="title" font-size="10">ภ</text>
+
+      <rect x="16" y="236" width="278" height="34" rx="10" fill="#D1FAE5" class="ink-thin"/>
+      <text x="28" y="257" class="title" font-size="11" fill="#065F46">✅ เฉลยปม: กุญแจห้องเก็บของ (เปิด ต.4)</text>
+
+      <rect x="16" y="282" width="278" height="58" rx="12" fill="#FFF1F2" class="ink-thin"/>
+      <text x="28" y="302" class="title" font-size="11" fill="#BE123C">⚡ จุดทิ้งปมท้ายตอน (Cliffhanger)</text>
+      <text x="28" y="324" class="body" font-size="12">ประตูห้องเก็บของถูกล็อกมาจากข้างนอก!</text>
+
+      <rect x="16" y="350" width="278" height="30" rx="10" fill="#38BDF8" class="ink-thin"/>
+      <text x="90" y="370" class="title" font-size="12" fill="#FFFFFF">เขียนต่อใน Studio →</text>
+    </g>
+
+    <!-- Chapter 19 Card (Outline) -->
+    <g transform="translate(996, 40)">
+      <rect x="4" y="4" width="310" height="390" rx="18" fill="#BAE6FD"/>
+      <rect x="0" y="0" width="310" height="390" rx="18" fill="#FFFFFF" class="ink"/>
+      <rect x="0" y="0" width="310" height="52" rx="18" fill="#F1F5F9" class="ink"/>
+      <rect x="0" y="34" width="310" height="18" fill="#F1F5F9"/>
+      <line x1="0" y1="52" x2="310" y2="52" stroke="#1E3A5F" stroke-width="2"/>
+      <text x="16" y="32" class="title" font-size="15">ตอนที่ 19</text>
+      <rect x="218" y="13" width="78" height="26" rx="13" fill="#CBD5E1" class="ink-thin"/>
+      <text x="234" y="30" class="title" font-size="11">ร่างแผน</text>
+
+      <text x="16" y="80" class="title" font-size="16">ติดอยู่ด้วยกันจนเช้า</text>
+      <text x="16" y="106" class="body" font-size="12">• แบตมือถือหมดทั้งคู่ ต้องรอคนมาเปิด</text>
+      <text x="16" y="128" class="body" font-size="12">• ฉากเปิดใจสุดอบอุ่นใต้ช่องแสงดาว</text>
+      <text x="16" y="150" class="muted" font-size="12">• (ยังรอเพิ่มรายละเอียดฉากที่ 3)</text>
+
+      <text x="16" y="184" class="muted" font-size="11">ตัวละครในตอน:</text>
+      <circle cx="30" cy="208" r="14" fill="#E0F2FE" class="ink-thin"/>
+      <text x="24" y="212" class="title" font-size="10">ฟ</text>
+      <circle cx="64" cy="208" r="14" fill="#FFE4E6" class="ink-thin"/>
+      <text x="59" y="212" class="title" font-size="10">ภ</text>
+
+      <rect x="16" y="236" width="278" height="34" rx="10" fill="#F0F8FF" class="ink-thin"/>
+      <text x="28" y="257" class="muted" font-size="11">+ คลิกเพื่อผูกปมปริศนาเข้าตอนนี้</text>
+
+      <rect x="16" y="282" width="278" height="58" rx="12" fill="#FFF1F2" class="ink-thin"/>
+      <text x="28" y="302" class="title" font-size="11" fill="#BE123C">⚡ จุดทิ้งปมท้ายตอน (Cliffhanger)</text>
+      <text x="28" y="324" class="body" font-size="12">พลอยมาเปิดประตูเจอทั้งคู่นอนพิงกันพอดี</text>
+
+      <text x="16" y="370" class="muted" font-size="11">0 คำ</text>
+      <text x="218" y="370" class="title" font-size="12" fill="#0284C7">เริ่มเขียน →</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM SECTION: PLOT THREADS & FORESHADOWING TRACKER -->
+  <g transform="translate(104, 558)">
+    <rect x="5" y="5" width="1306" height="312" rx="22" fill="#BAE6FD"/>
+    <rect x="0" y="0" width="1306" height="312" rx="22" fill="#FFFFFF" class="ink"/>
+
+    <text x="24" y="38" class="title" font-size="18">ตัวติดตามปมปริศนา (Plot Threads &amp; Foreshadowing Tracker)</text>
+    <text x="560" y="38" class="muted" font-size="13">— กันลืมปมที่หยอดไว้! ระบบจะไปแจ้งเตือนอัตโนมัติในหน้าเขียนของตอนที่กำหนด</text>
+
+    <!-- Table Header -->
+    <rect x="24" y="56" width="1258" height="38" rx="10" fill="#E0F2FE" class="ink-thin"/>
+    <text x="42" y="80" class="title" font-size="13">ชื่อปมปริศนา / รายละเอียด</text>
+    <text x="430" y="80" class="title" font-size="13">หยอดปม (Setup)</text>
+    <text x="610" y="80" class="title" font-size="13">ขยายปม (Payoff Hint)</text>
+    <text x="820" y="80" class="title" font-size="13">กำหนดเฉลย (Resolve)</text>
+    <text x="1080" y="80" class="title" font-size="13">สถานะ</text>
+
+    <!-- Row 1 -->
+    <g transform="translate(24, 106)">
+      <rect x="0" y="0" width="1258" height="54" rx="12" fill="#FEFCE8" class="ink-thin"/>
+      <text x="18" y="24" class="title" font-size="14">🔑 กุญแจห้องเก็บของดาดฟ้า</text>
+      <text x="18" y="42" class="muted" font-size="11">ใครเป็นคนเก็บกุญแจสำรองและซ่อนกล่องของขวัญไว้</text>
+      <rect x="406" y="13" width="90" height="28" rx="14" fill="#FFFFFF" class="ink-thin"/>
+      <text x="428" y="32" class="body" font-size="12">ตอนที่ 4</text>
+      <rect x="586" y="13" width="120" height="28" rx="14" fill="#FFFFFF" class="ink-thin"/>
+      <text x="602" y="32" class="body" font-size="12">ตอนที่ 11, 17</text>
+      <rect x="796" y="13" width="144" height="28" rx="14" fill="#FEF08A" class="ink-thin"/>
+      <text x="812" y="32" class="title" font-size="12">ตอนที่ 18 (ตอนนี้!)</text>
+      <rect x="1056" y="13" width="136" height="28" rx="14" fill="#F59E0B" class="ink-thin"/>
+      <text x="1076" y="32" class="title" font-size="12" fill="#FFFFFF">รอเฉลยตอน 18</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(24, 170)">
+      <rect x="0" y="0" width="1258" height="54" rx="12" fill="#FFFFFF" class="ink-thin"/>
+      <text x="18" y="24" class="title" font-size="14">📓 ภาพวาดเด็กผู้ชายในสมุดสเก็ตช์</text>
+      <text x="18" y="42" class="muted" font-size="11">ความจริงที่ว่าภูผาเคยเจอฟ้าครามที่ท้องฟ้าจำลองเมื่อ 3 ปีก่อน</text>
+      <rect x="406" y="13" width="90" height="28" rx="14" fill="#F0F8FF" class="ink-thin"/>
+      <text x="428" y="32" class="body" font-size="12">ตอนที่ 2</text>
+      <rect x="586" y="13" width="120" height="28" rx="14" fill="#F0F8FF" class="ink-thin"/>
+      <text x="614" y="32" class="body" font-size="12">ตอนที่ 16</text>
+      <rect x="796" y="13" width="100" height="28" rx="14" fill="#F0F8FF" class="ink-thin"/>
+      <text x="818" y="32" class="body" font-size="12">ตอนที่ 21</text>
+      <rect x="1056" y="13" width="136" height="28" rx="14" fill="#E0F2FE" class="ink-thin"/>
+      <text x="1084" y="32" class="title" font-size="12">กำลังปูเรื่อง</text>
+    </g>
+
+    <!-- Row 3 -->
+    <g transform="translate(24, 234)">
+      <rect x="0" y="0" width="1258" height="54" rx="12" fill="#F0FDF4" class="ink-thin"/>
+      <text x="18" y="24" class="title" font-size="14">☔ ร่มสีฟ้าลายเมฆที่หายไป</text>
+      <text x="18" y="42" class="muted" font-size="11">ฟ้าครามแอบเอาร่มไปคืนที่ล็อกเกอร์ภูผาตั้งแต่วันรับน้อง</text>
+      <rect x="406" y="13" width="90" height="28" rx="14" fill="#FFFFFF" class="ink-thin"/>
+      <text x="428" y="32" class="body" font-size="12">ตอนที่ 1</text>
+      <rect x="586" y="13" width="120" height="28" rx="14" fill="#FFFFFF" class="ink-thin"/>
+      <text x="616" y="32" class="body" font-size="12">ตอนที่ 8</text>
+      <rect x="796" y="13" width="100" height="28" rx="14" fill="#D1FAE5" class="ink-thin"/>
+      <text x="816" y="32" class="title" font-size="12">ตอนที่ 12</text>
+      <rect x="1056" y="13" width="136" height="28" rx="14" fill="#34D399" class="ink-thin"/>
+      <text x="1086" y="32" class="title" font-size="12" fill="#FFFFFF">✓ เฉลยแล้ว</text>
+    </g>
+  </g>
+</svg>
