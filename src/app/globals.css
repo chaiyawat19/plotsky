@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="sky"] {
+  --bg-canvas: #EEF7FE;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #DFF1FE;
+  --bg-dot: #C4E3FC;
+  --ink: #1B365D;
+  --ink-muted: #526D8F;
+  --primary: #39B0F5;
+  --primary-hover: #219CE6;
+  --primary-ink: #FFFFFF;
+  --shadow-hard: #B5DDFB;
+  --sticky-bg: #FEF4B8;
+  --sticky-border: #D99B16;
+  --coral-bg: #FFE6EB;
+  --coral-ink: #B42346;
+  --mint-bg: #DCFCE9;
+  --mint-ink: #116B45;
+}
+
+[data-theme="peach"] {
+  --bg-canvas: #FFF5F6;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #FFE4E8;
+  --bg-dot: #FBCFD7;
+  --ink: #4A2233;
+  --ink-muted: #825366;
+  --primary: #F4728C;
+  --primary-hover: #E55976;
+  --primary-ink: #FFFFFF;
+  --shadow-hard: #F9C3CE;
+}
+
+[data-theme="mint"] {
+  --bg-canvas: #EFFBF5;
+  --bg-surface: #FFFFFF;
+  --bg-tint: #D7F5E6;
+  --bg-dot: #B3E8CE;
+  --ink: #164035;
+  --ink-muted: #4C756A;
+  --primary: #2CC58C;
+  --primary-hover: #1FB07A;
+  --primary-ink: #FFFFFF;
+  --shadow-hard: #A6E3CA;
+}
+
+[data-theme="night"] {
+  --bg-canvas: #142236;
+  --bg-surface: #1D304A;
+  --bg-tint: #253C5C;
+  --bg-dot: #2D496E;
+  --ink: #E8F3FF;
+  --ink-muted: #9CB6D4;
+  --primary: #47B8F8;
+  --primary-hover: #64C6FA;
+  --primary-ink: #0F2036;
+  --shadow-hard: #0B1524;
+  --sticky-bg: #3D361F;
+  --sticky-border: #F5C754;
+  --coral-bg: #45222E;
+  --coral-ink: #FF9EB3;
+  --mint-bg: #173C31;
+  --mint-ink: #72E5B4;
+}
+
+body {
+  color: var(--ink);
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+  background-size: 26px 26px;
+  font-family: var(--font-body), sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), cursive;
+}
+
+.cartoon-card {
+  background-color: var(--bg-surface);
+  border: 2.2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--shadow-hard);
+  border-radius: 18px;
+}
+
+.cartoon-btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-ink);
+  border: 2.2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+
+.cartoon-btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.cartoon-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.cartoon-btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--ink);
+  border: 2.2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow-hard);
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+.cartoon-btn-secondary:hover {
+  background-color: var(--bg-tint);
+  transform: translate(-1px, -1px);
+}
+
+/* Tiptap Editor Styling */
+.ProseMirror {
+  outline: none;
+  min-height: 420px;
+  line-height: 1.9;
+  font-size: 1.05rem;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--ink-muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror p {
+  margin-bottom: 1rem;
+}
+
+.ProseMirror hr {
+  border: none;
+  border-top: 2px dashed var(--shadow-hard);
+  margin: 1.75rem 0;
+}

@@ -1,0 +1,310 @@
+-- PlotSky Initial PostgreSQL Schema + RLS Policies (Supabase)
+create extension if not exists pgcrypto;
+
+create or replace function public.set_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+-- 1. PROFILES
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  display_name text not null default 'นักเขียนใหม่',
+  avatar_url text,
+  plan text not null default 'free' check (plan in ('free', 'pro', 'lifetime')),
+  theme_config jsonb not null default '{"preset":"sky","darkMode":false,"customPrimary":null}'::jsonb,
+  storage_used_bytes bigint not null default 0 check (storage_used_bytes >= 0),
+  writing_streak integer not null default 0,
+  last_written_date date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- 2. NOVELS
+create table if not exists public.novels (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  title text not null,
+  logline text not null default '',
+  genre text not null default '',
+  tags text[] not null default '{}',
+  theme text not null default '',
+  tone text not null default '',
+  target_chapters integer not null default 20 check (target_chapters > 0),
+  target_words_per_chapter integer not null default 2000 check (target_words_per_chapter > 0),
+  cover_url text,
+  is_sample boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_novels_user_id on public.novels(user_id);
+
+-- 3. CHARACTERS
+create table if not exists public.characters (
+  id uuid primary key default gen_random_uuid(),
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  name text not null,
+  nickname text not null default '',
+  role text not null default 'supporting',
+  age_label text not null default '',
+  appearance text not null default '',
+  personality text not null default '',
+  backstory text not null default '',
+  goal text not null default '',
+  flaw text not null default '',
+  character_arc text not null default '',
+  catchphrase text not null default '',
+  avatar_url text,
+  badge_color text not null default '#38BDF8',
+  canvas_x double precision not null default 120,
+  canvas_y double precision not null default 120,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_characters_novel_id on public.characters(novel_id);
+create index if not exists idx_characters_user_id on public.characters(user_id);
+
+-- 4. CHARACTER RELATIONSHIPS
+create table if not exists public.character_relationships (
+  id uuid primary key default gen_random_uuid(),
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  source_character_id uuid not null references public.characters(id) on delete cascade,
+  target_character_id uuid not null references public.characters(id) on delete cascade,
+  label text not null,
+  color text not null default '#FB7185',
+  is_dashed boolean not null default false,
+  notes text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (source_character_id <> target_character_id)
+);
+create index if not exists idx_char_rel_novel_id on public.character_relationships(novel_id);
+
+-- 5. WORLD ENTRIES
+create table if not exists public.world_entries (
+  id uuid primary key default gen_random_uuid(),
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  category text not null check (category in ('location', 'rule', 'glossary')),
+  title text not null,
+  content text not null default '',
+  tags text[] not null default '{}',
+  image_url text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_world_entries_novel_id on public.world_entries(novel_id);
+
+-- 6. CHAPTERS
+create table if not exists public.chapters (
+  id uuid primary key default gen_random_uuid(),
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  chapter_number integer not null default 1,
+  sort_order integer not null default 0,
+  act_label text not null default 'องก์ที่ 1',
+  title text not null default 'ตอนใหม่',
+  outline_summary text not null default '',
+  cliffhanger text not null default '',
+  status text not null default 'outline' check (status in ('outline', 'drafting', 'completed', 'published')),
+  content_json jsonb not null default '{"type":"doc","content":[{"type":"paragraph"}]}'::jsonb,
+  content_text text not null default '',
+  word_count integer not null default 0,
+  char_count integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_chapters_novel_sort on public.chapters(novel_id, sort_order);
+
+-- 7. CHAPTER CHARACTERS
+create table if not exists public.chapter_characters (
+  chapter_id uuid not null references public.chapters(id) on delete cascade,
+  character_id uuid not null references public.characters(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  primary key (chapter_id, character_id)
+);
+
+-- 8. PLOT THREADS
+create table if not exists public.plot_threads (
+  id uuid primary key default gen_random_uuid(),
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  title text not null,
+  description text not null default '',
+  status text not null default 'open' check (status in ('open', 'developing', 'resolved')),
+  setup_chapter_id uuid references public.chapters(id) on delete set null,
+  resolve_chapter_id uuid references public.chapters(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_plot_threads_novel_id on public.plot_threads(novel_id);
+
+-- 9. TIMELINE EVENTS
+create table if not exists public.timeline_events (
+  id uuid primary key default gen_random_uuid(),
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  event_date_label text not null default '',
+  sort_order integer not null default 0,
+  title text not null,
+  description text not null default '',
+  linked_chapter_id uuid references public.chapters(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_timeline_novel_sort on public.timeline_events(novel_id, sort_order);
+
+-- 10. MOODBOARD ITEMS & QUICK CAPTURE INBOX
+create table if not exists public.moodboard_items (
+  id uuid primary key default gen_random_uuid(),
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  item_type text not null check (item_type in ('image', 'quote', 'music', 'note')),
+  title text not null default '',
+  content text not null default '',
+  media_url text,
+  tags text[] not null default '{}',
+  is_inbox boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_moodboard_novel_inbox on public.moodboard_items(novel_id, is_inbox);
+
+-- 11. CHAPTER REVISIONS
+create table if not exists public.chapter_revisions (
+  id uuid primary key default gen_random_uuid(),
+  chapter_id uuid not null references public.chapters(id) on delete cascade,
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  content_json jsonb not null,
+  word_count integer not null default 0,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_chapter_revisions_chapter_created on public.chapter_revisions(chapter_id, created_at desc);
+
+-- 12. CURATED WORDS
+create table if not exists public.curated_words (
+  id uuid primary key default gen_random_uuid(),
+  category text not null check (category in (
+    'emotion', 'verb', 'sensory', 'typo',
+    'genre_chinese', 'genre_royal', 'genre_fantasy', 'genre_medical_legal'
+  )),
+  base_word text not null,
+  alternatives jsonb not null default '[]'::jsonb,
+  is_pro boolean not null default false,
+  is_public_seo boolean not null default false,
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_curated_words_category on public.curated_words(category);
+
+-- 13. PERSONAL WORDS
+create table if not exists public.personal_words (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  word text not null,
+  meaning_or_note text not null default '',
+  tags text[] not null default '{}',
+  created_at timestamptz not null default now()
+);
+create index if not exists idx_personal_words_user_id on public.personal_words(user_id);
+
+-- 14. WRITING LOGS
+create table if not exists public.writing_logs (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  novel_id uuid not null references public.novels(id) on delete cascade,
+  log_date date not null default current_date,
+  words_added integer not null default 0,
+  unique (user_id, novel_id, log_date)
+);
+create index if not exists idx_writing_logs_user_date on public.writing_logs(user_id, log_date desc);
+
+-- 15. SUBSCRIPTIONS & PURCHASES
+create table if not exists public.subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  provider text not null default 'stripe',
+  provider_subscription_id text unique,
+  plan_interval text not null check (plan_interval in ('monthly', 'yearly')),
+  status text not null check (status in ('active', 'past_due', 'canceled', 'expired')),
+  current_period_end timestamptz not null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.purchases (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references public.profiles(id) on delete cascade,
+  provider_payment_id text unique not null,
+  item_type text not null check (item_type in ('lifetime_pro', 'theme_pack')),
+  item_code text not null,
+  amount_thb integer not null,
+  status text not null check (status in ('pending', 'paid', 'failed', 'refunded')),
+  created_at timestamptz not null default now()
+);
+
+-- ENABLE RLS
+alter table public.profiles enable row level security;
+alter table public.novels enable row level security;
+alter table public.characters enable row level security;
+alter table public.character_relationships enable row level security;
+alter table public.world_entries enable row level security;
+alter table public.chapters enable row level security;
+alter table public.chapter_characters enable row level security;
+alter table public.plot_threads enable row level security;
+alter table public.timeline_events enable row level security;
+alter table public.moodboard_items enable row level security;
+alter table public.chapter_revisions enable row level security;
+alter table public.curated_words enable row level security;
+alter table public.personal_words enable row level security;
+alter table public.writing_logs enable row level security;
+alter table public.subscriptions enable row level security;
+alter table public.purchases enable row level security;
+
+-- BASIC POLICIES
+create policy "Users view own profile" on public.profiles
+  for select using (id = (select auth.uid()));
+create policy "Users update own profile" on public.profiles
+  for update using (id = (select auth.uid()));
+create policy "Users manage own novels" on public.novels
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own characters" on public.characters
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own relationships" on public.character_relationships
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own world" on public.world_entries
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own chapters" on public.chapters
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own chapter_characters" on public.chapter_characters
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own plot_threads" on public.plot_threads
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own timeline" on public.timeline_events
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own moodboard" on public.moodboard_items
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own revisions" on public.chapter_revisions
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own personal_words" on public.personal_words
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users manage own writing_logs" on public.writing_logs
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+create policy "Users view own subscriptions" on public.subscriptions
+  for select using (user_id = (select auth.uid()));
+create policy "Users view own purchases" on public.purchases
+  for select using (user_id = (select auth.uid()));
+create policy "Anyone reads free curated words" on public.curated_words
+  for select using (
+    is_pro = false
+    or exists (
+      select 1 from public.profiles p
+      where p.id = (select auth.uid()) and p.plan in ('pro', 'lifetime')
+    )
+  );
