@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Feather, Check, Sparkles, BookOpen } from "lucide-react";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
+import { UserMenu } from "@/components/auth/UserMenu";
 
 const DEMO_SYNONYMS = [
   "โกรธ",
@@ -94,12 +95,7 @@ export default function SplashPage() {
             <div className="hidden sm:block">
               <ThemeSwitcher />
             </div>
-            <Link
-              href="/novels"
-              className="cartoon-btn-primary px-4 py-2 text-sm"
-            >
-              เข้าสู่สตูดิโอ
-            </Link>
+            <UserMenu />
           </div>
         </div>
       </header>

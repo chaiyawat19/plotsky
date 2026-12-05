@@ -7,7 +7,6 @@ export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  // Allow running in local Sample/Demo Mode when Supabase env vars are not configured yet
   if (!url || !key) {
     return NextResponse.next({ request });
   }
@@ -31,7 +30,28 @@ export async function middleware(request: NextRequest) {
     },
   });
 
-  await supabase.auth.getUser();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const pathname = request.nextUrl.pathname;
+  const isSampleRoute = pathname.startsWith("/novels/sample-sky");
+  const isProtectedRoute = pathname.startsWith("/novels") && !isSampleRoute;
+
+  if (isProtectedRoute && !user) {
+    const loginUrl = request.nextUrl.clone();
+    loginUrl.pathname = "/login";
+    loginUrl.searchParams.set("next", pathname);
+    return NextResponse.redirect(loginUrl);
+  }
+
+  if (pathname === "/login" && user) {
+    const novelsUrl = request.nextUrl.clone();
+    novelsUrl.pathname = "/novels";
+    novelsUrl.search = "";
+    return NextResponse.redirect(novelsUrl);
+  }
+
   return response;
 }
 

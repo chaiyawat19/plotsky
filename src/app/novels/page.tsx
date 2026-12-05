@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Feather, Plus, BookOpen, Zap, ArrowRight } from "lucide-react";
 import { useNovelStore } from "@/stores/useNovelStore";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
+import { UserMenu } from "@/components/auth/UserMenu";
 
 export default function NovelsPage() {
   const router = useRouter();
@@ -61,7 +62,9 @@ export default function NovelsPage() {
             <span className="font-display text-lg font-bold">PlotSky</span>
           </Link>
           <div className="flex items-center gap-3">
-            <ThemeSwitcher />
+            <div className="hidden sm:block">
+              <ThemeSwitcher />
+            </div>
             <button
               type="button"
               onClick={() => setShowQuick(true)}
@@ -70,6 +73,7 @@ export default function NovelsPage() {
               <Zap className="h-3.5 w-3.5" />
               จดด่วน 3 วิ
             </button>
+            <UserMenu />
           </div>
         </div>
       </header>

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useNovelStore } from "@/stores/useNovelStore";
 import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
+import { UserMenu } from "@/components/auth/UserMenu";
 
 export default function NovelWorkspaceLayout({
   children,
@@ -112,11 +113,14 @@ export default function NovelWorkspaceLayout({
           })}
         </nav>
 
-        <div className="mt-8 border-t border-dashed border-[var(--shadow-hard)] pt-4">
-          <span className="mb-2 block text-xs font-semibold text-[var(--ink-muted)]">
-            ปรับสีธีมสบายตา
-          </span>
-          <ThemeSwitcher />
+        <div className="mt-8 space-y-4 border-t border-dashed border-[var(--shadow-hard)] pt-4">
+          <div>
+            <span className="mb-2 block text-xs font-semibold text-[var(--ink-muted)]">
+              ปรับสีธีมสบายตา
+            </span>
+            <ThemeSwitcher />
+          </div>
+          <UserMenu compact />
         </div>
       </aside>
 
